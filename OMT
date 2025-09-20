@@ -1,0 +1,36 @@
+clc;
+clear;
+
+t = linspace(0, 1, 1000);
+f = 10e9; % 10 GHz
+
+H_pol = cos(2*pi*f*t);
+V_pol = sin(2*pi*f*t);
+
+input_signal = H_pol + 1j * V_pol;
+
+output_H = real(input_signal); % Horizontal
+output_V = imag(input_signal); % Vertical
+
+figure;
+subplot(3,1,1);
+plot(t, real(input_signal));
+title('Input Signal (Horizontal Component)');
+xlabel('Time (s)');
+ylabel('Amplitude');
+
+subplot(3,1,2);
+plot(t, imag(input_signal));
+title('Input Signal (Vertical Component)');
+xlabel('Time (s)');
+ylabel('Amplitude');
+
+subplot(3,1,3);
+plot(t, output_H, '-b', 'DisplayName', 'H-output'); 
+hold on;
+plot(t, output_V, '-r', 'DisplayName', 'V-output');
+title('OMT Output: Separated Signals');
+xlabel('Time (s)'); ylabel('Amplitude');
+legend;
+grid on;
+
